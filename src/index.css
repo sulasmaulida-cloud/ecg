@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-primary: #00336b;
+  --color-secondary: #b6171e;
+  --color-medical-teal: #008080;
+}
+
+@layer utilities {
+  .ekg-grid {
+    background-image: 
+      linear-gradient(to right, rgba(226, 232, 240, 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(226, 232, 240, 0.4) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  .ekg-grid-dark {
+    background-image: 
+      linear-gradient(to right, rgba(31, 41, 55, 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(31, 41, 55, 0.6) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .ekg-grid-accent {
+    background-image: 
+      linear-gradient(to right, rgba(14, 165, 233, 0.15) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 165, 233, 0.15) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+  }
+
+  .glass-panel-dark {
+    background: rgba(17, 24, 39, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(37, 99, 235, 0.15);
+  }
+}
+
+@keyframes ekg-scan {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(100%); }
+  100% { transform: translateY(-100%); }
+}
+
+.animate-ekg-scan {
+  animation: ekg-scan 4s infinite linear;
+}
+
+@keyframes laser-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animate-laser-glow {
+  animation: laser-glow 1.5s infinite ease-in-out;
+}
+
